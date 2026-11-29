@@ -42,55 +42,25 @@ Cada paso es una carpeta independiente: si te quedas atrás, haz `cd` a la sigui
 
 Si falla la red, en [plan-b/](plan-b/) está la salida esperada de cada paso.
 
-## Requisitos
+## Antes del taller
 
-- Python **3.11+**
-- [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud`)
-- Un proyecto de Google Cloud con facturación o créditos
+1. 🛠️ **[Preparación](setup/SETUP.es.md)** (20–30 min): instala las
+   herramientas, ejecuta un script y comprueba que estás lista/o con
+   `python setup/check.py`.
+2. 📚 **[Conceptos clave](CONCEPTS.es.md)**: una referencia breve de todos
+   los términos del taller. Útil antes y después.
 
-## Inicio rápido
-
-```bash
-git clone https://github.com/IsabelPalomar/hack-your-agent-adk.git
-cd hack-your-agent-adk
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Configura Google Cloud. Cambia `TU_PROYECTO` por el ID de tu proyecto:
-
-```bash
-gcloud config set project TU_PROYECTO
-gcloud auth application-default login          # marca "Seleccionar todo" en la pantalla de permisos
-gcloud auth application-default set-quota-project TU_PROYECTO
-gcloud services enable aiplatform.googleapis.com modelarmor.googleapis.com --project=TU_PROYECTO
-```
-
-Crea tu `.env` y pon `GOOGLE_CLOUD_PROJECT=TU_PROYECTO`:
-
-```bash
-cp .env.example .env
-```
-
-Comprueba que todo funciona:
-
-```bash
-gcloud auth application-default print-access-token > /dev/null && echo "ADC OK"
-python scripts/run_scenario.py 01-base-agent "¿A cuánto está el euro frente al dólar?"
-```
-
-Deberías ver una llamada a `get_exchange_rate` y el tipo del BCE de hoy. Después:
-
-```bash
-cd 01-base-agent && adk web
-```
-
-Sin API keys en ningún sitio: el código se autentica con
+Necesitas Python **3.11+**, la [CLI de Google Cloud](https://cloud.google.com/sdk/docs/install)
+y un proyecto de Google Cloud con facturación o créditos, o solo un navegador
+con [Cloud Shell](setup/SETUP.es.md#opción-b-cloud-shell). Sin API keys en
+ningún sitio: el código se autentica con
 [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials).
 
 ## Estructura del repositorio
 
 ```
+├── setup/                  # SETUP.md, setup.sh (Google Cloud) y check.py (¿estoy lista/o?)
+├── CONCEPTS.md             # referencia de conceptos clave
 ├── 01-base-agent/          # una carpeta por paso, cada una con su financial_agent/
 ├── data/notes/             # notas de mercado que lee el agente (una está envenenada)
 ├── scripts/run_scenario.py # ejecuta prompts sin la interfaz

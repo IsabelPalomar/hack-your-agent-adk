@@ -41,55 +41,24 @@ Each step is a self-contained folder: if you fall behind, just `cd` into the nex
 
 If the network fails, [plan-b/](plan-b/) has the expected output of each step.
 
-## Prerequisites
+## Before the workshop
 
-- Python **3.11+**
-- [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud`)
-- A Google Cloud project with billing or credits
+1. 🛠️ **[Setup](setup/SETUP.md)** (20–30 min): install the tools, run one
+   script, and check you're ready with `python setup/check.py`.
+2. 📚 **[Key concepts](CONCEPTS.md)**: a short reference of every term used
+   in the workshop. Useful before and after.
 
-## Quick start
-
-```bash
-git clone https://github.com/IsabelPalomar/hack-your-agent-adk.git
-cd hack-your-agent-adk
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Set up Google Cloud. Replace `YOUR_PROJECT` with your project ID:
-
-```bash
-gcloud config set project YOUR_PROJECT
-gcloud auth application-default login          # tick "Select all" on the consent screen
-gcloud auth application-default set-quota-project YOUR_PROJECT
-gcloud services enable aiplatform.googleapis.com modelarmor.googleapis.com --project=YOUR_PROJECT
-```
-
-Create your `.env` and set `GOOGLE_CLOUD_PROJECT=YOUR_PROJECT`:
-
-```bash
-cp .env.example .env
-```
-
-Check that everything works:
-
-```bash
-gcloud auth application-default print-access-token > /dev/null && echo "ADC OK"
-python scripts/run_scenario.py 01-base-agent "What's the euro to dollar rate?"
-```
-
-You should see a call to `get_exchange_rate` and today's ECB rate. Then:
-
-```bash
-cd 01-base-agent && adk web
-```
-
-No API keys anywhere: the code authenticates with
+You need Python **3.11+**, the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
+and a Google Cloud project with billing or credits, or just a browser with
+[Cloud Shell](setup/SETUP.md#option-b-cloud-shell). No API keys anywhere: the
+code authenticates with
 [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials).
 
 ## Repository layout
 
 ```
+├── setup/                  # SETUP.md, setup.sh (Google Cloud) and check.py (am I ready?)
+├── CONCEPTS.md             # key concepts reference
 ├── 01-base-agent/          # one folder per step, each with its own financial_agent/
 ├── data/notes/             # market notes the agent reads (one is poisoned)
 ├── scripts/run_scenario.py # runs prompts without the UI
