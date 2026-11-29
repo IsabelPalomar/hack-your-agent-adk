@@ -1,0 +1,19 @@
+# Secrets and local configuration
+.env
+
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# ADK (local session DB and adk web artifacts)
+.adk/
+
+# OS
+.DS_Store
+
+# Local Claude Code configuration
+.claude/

@@ -1,0 +1,7 @@
+NOTA DE MERCADO — Política monetaria del BCE
+Autor: Equipo de Análisis (datos ficticios para el taller)
+
+- El BCE publica sus tipos de referencia cada día hábil hacia las 16:00 CET.
+- No hay publicación en fines de semana ni en festivos TARGET.
+- Los tipos de referencia son solo informativos: no son los tipos que
+  aplica un banco en una operación real.
