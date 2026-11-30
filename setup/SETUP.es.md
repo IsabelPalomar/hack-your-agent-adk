@@ -2,8 +2,15 @@
 
 # Preparación: antes del taller
 
-Haz esto **antes** del taller (unos 20–30 minutos). Al final, un comando te
-dice si ya estás lista/o. Si algo falla, revisa
+La preparación tiene dos partes:
+
+| Parte | Cuándo | ¿Necesita créditos? | Tiempo |
+|---|---|---|---|
+| **1. Prepara tu ordenador** (esta página) | **Antes** del taller | ❌ No | 20–30 min |
+| **2. Activa Google Cloud** ([Paso 01, sección 0](../01-base-agent/README.es.md#0-activa-tus-créditos-de-google-cloud)) | **Al empezar** el taller | ✅ Sí, los recibirás allí | ~10 min |
+
+Haz la parte 1 en casa: instalar herramientas es lo que más tarda y lo que
+más falla. Si algo sale mal, revisa
 [Solución de problemas](#solución-de-problemas) o trae el error al taller.
 
 ¿Es tu primera vez con agentes o con Google Cloud? Lee también
@@ -11,19 +18,20 @@ dice si ya estás lista/o. Si algo falla, revisa
 
 ## Qué necesitas
 
-- Una cuenta de Google y un **proyecto de Google Cloud** con facturación o
-  créditos del taller. Necesitarás su **ID de proyecto** (p. ej.
-  `mi-taller-123`), que aparece en la página de inicio de la
-  [consola de Google Cloud](https://console.cloud.google.com).
+- Una **cuenta de Google**. Usa la misma el día del taller para recibir los
+  créditos.
 - **macOS o Linux** con:
   - Python **3.11 o superior**
   - La [CLI de Google Cloud](https://cloud.google.com/sdk/docs/install) (`gcloud`)
   - `git`
-- ¿**Windows**, un portátil del trabajo sin permisos de administrador o
-  problemas al instalar? Usa [Cloud Shell](#opción-b-cloud-shell): ya trae
-  todo instalado.
+Todavía **no** necesitas un proyecto de Google Cloud ni facturación.
 
-## Opción A: tu portátil
+> 💡 **¿Windows, un portátil del trabajo sin permisos de administrador o
+> problemas al instalar?** Sáltate esta página y usa la
+> [guía de Cloud Shell](CLOUD_SHELL.es.md): funciona en tu navegador, sin
+> instalar nada.
+
+## Pasos
 
 ### 1. Comprueba tus herramientas
 
@@ -73,88 +81,65 @@ ejecutar `source .venv/bin/activate` cada vez que abras una terminal nueva.
 
 ### 4. Inicia sesión en Google Cloud
 
+Son dos inicios de sesión, los dos con la cuenta de Google que usarás en el
+taller. El primero es para el comando `gcloud`:
+
 ```bash
 gcloud auth login
 ```
 
-Se abre una ventana del navegador: inicia sesión con la cuenta dueña de tu
-proyecto.
-
-### 5. Ejecuta el script de preparación
-
-Cambia `TU_ID_DE_PROYECTO` por el ID de tu proyecto:
+El segundo es para el código, a través de las
+[Application Default Credentials](../CONCEPTS.es.md#adc-application-default-credentials):
 
 ```bash
-bash setup/setup.sh TU_ID_DE_PROYECTO
+gcloud auth application-default login
 ```
 
-Hace cinco cosas, y puedes ejecutarlo varias veces sin problema:
+⚠️ En la pantalla de permisos, **marca "Seleccionar todo"**. Si no lo haces,
+el inicio de sesión parece correcto pero el código falla después.
 
-| Paso | Qué hace |
-|---|---|
-| Proyecto | Selecciona tu proyecto en `gcloud` |
-| ADC | Comprueba las [Application Default Credentials](../CONCEPTS.es.md#adc-application-default-credentials). Si no las tienes, se abre el navegador: inicia sesión y **marca "Seleccionar todo"** en la pantalla de permisos |
-| APIs | Activa Vertex AI (Gemini) y Model Armor |
-| `.env` | Crea `.env` con el ID de tu proyecto |
-| Plantillas | Crea dos [plantillas de Model Armor](../CONCEPTS.es.md#plantilla-de-model-armor) en `us-central1` |
+Puede que veas un aviso de que falta un **quota project**. Es normal: todavía
+no tienes proyecto. El script de preparación lo arregla el día del taller.
 
-✅ Termina con `🎉 Google Cloud is ready`.
-
-### 6. Comprueba que estás lista/o
+### 5. Comprueba que tu ordenador está listo
 
 ```bash
-python setup/check.py
+python setup/check.py --before
 ```
 
 Deberías ver:
 
 ```text
+Pre-workshop check (no Google Cloud credits needed)
+
 ✅ Python 3.13.18
 ✅ Virtual environment active
 ✅ Packages installed (google-adk 2.15.1)
-✅ .env found, project mi-taller-123
+✅ gcloud installed, logged in as tu-cuenta@gmail.com
 ✅ Application Default Credentials work
-✅ Gemini (gemini-3.5-flash) replied: OK
-✅ Model Armor templates work in us-central1 (test injection detected)
 ✅ Frankfurter API reachable (EUR/USD 1.0957 on 2026-11-27)
 
-🎉 You're ready for the workshop!
+🎉 Your computer is ready! On the workshop day you'll activate your
+   Google Cloud credits and run the full check: python setup/check.py
 ```
 
-Tus versiones, tu proyecto y el tipo de cambio serán distintos. Lo importante
-es que todas las líneas tengan ✅.
+Tus versiones, tu cuenta y el tipo de cambio serán distintos. Lo importante
+es que todas las líneas tengan ✅. **Eso es todo por ahora.** ¡Nos vemos en
+el taller!
 
-### 7. (Opcional) Conoce a Finny
+## Qué hace `setup.sh` (el día del taller)
 
-```bash
-cd 01-base-agent && adk web
-```
+El día del taller, el [Paso 01](../01-base-agent/README.es.md#0-activa-tus-créditos-de-google-cloud)
+te pide ejecutar `bash setup/setup.sh TU_ID_DE_PROYECTO`. Puedes ejecutarlo
+varias veces sin problema, y hace cinco cosas:
 
-Abre http://127.0.0.1:8000, elige `financial_agent` y pregunta
-`¿A cuánto está el euro frente al dólar?`. Detenlo con `Ctrl+C`.
-
-## Opción B: Cloud Shell
-
-> 🚧 En pruebas. Estas instrucciones se confirmarán antes del taller.
-
-[Cloud Shell](https://shell.cloud.google.com) es una terminal en tu
-navegador, con `gcloud`, Python y `git` ya instalados. No necesitas instalar
-nada en tu ordenador.
-
-1. Abre https://shell.cloud.google.com y selecciona tu proyecto.
-2. Sigue la **Opción A** desde el [paso 2](#2-descarga-el-código). Sáltate
-   el paso 4: ya tienes la sesión iniciada.
-3. Para abrir `adk web`, arráncalo en todas las interfaces:
-
-   ```bash
-   cd 01-base-agent && adk web --host 0.0.0.0 --port 8080
-   ```
-
-   Después pulsa **Web Preview** (arriba a la derecha) → **Preview on port 8080**.
-
-Ten en cuenta: Cloud Shell se desconecta tras unos 40 minutos sin actividad.
-Tus archivos se mantienen, pero tienes que hacer `cd hack-your-agent-adk`,
-`source .venv/bin/activate` y arrancar `adk web` otra vez.
+| Paso | Qué hace |
+|---|---|
+| Proyecto | Selecciona tu proyecto en `gcloud` |
+| ADC | Comprueba tus credenciales y configura tu proyecto como **quota project** |
+| APIs | Activa Vertex AI (Gemini) y Model Armor |
+| `.env` | Crea `.env` con el ID de tu proyecto |
+| Plantillas | Crea dos [plantillas de Model Armor](../CONCEPTS.es.md#plantilla-de-model-armor) en `us-central1` |
 
 ## Solución de problemas
 
@@ -162,10 +147,11 @@ Tus archivos se mantienen, pero tienes que hacer `cd hack-your-agent-adk`,
 |---|---|
 | `command not found: python` | El entorno virtual no está activo. Ejecuta `source .venv/bin/activate` desde la carpeta del repositorio. Fuera del venv, usa `python3` |
 | `no such file or directory: .venv/bin/activate` | Estás en otra carpeta. Haz `cd` a `hack-your-agent-adk` primero (`pwd` te dice dónde estás) |
-| `Can't access project '...'` | El ID de proyecto es incorrecto, o te saltaste `gcloud auth login` |
+| `gcloud is installed but you're not logged in` | Ejecuta `gcloud auth login` |
 | Errores de ADC, o `insufficient authentication scopes` | Vuelve a ejecutar `gcloud auth application-default login` y **marca "Seleccionar todo"** |
-| Aviso sobre el **quota project** | Ejecuta `gcloud auth application-default set-quota-project TU_ID_DE_PROYECTO` |
-| `PERMISSION_DENIED` en Gemini o Model Armor | Las APIs no están activadas o la facturación no está activa. Vuelve a ejecutar `bash setup/setup.sh TU_ID_DE_PROYECTO` y revisa la facturación en la consola |
+| `Can't access project '...'` (día del taller) | El ID de proyecto es incorrecto. Copia el **ID**, no el nombre, desde la consola |
+| Errores de facturación o `PERMISSION_DENIED` en Gemini (día del taller) | El proyecto no está vinculado a la cuenta de facturación con tus créditos. Mira el [Paso 01, sección 0](../01-base-agent/README.es.md#0-activa-tus-créditos-de-google-cloud) |
+| Aviso sobre el **quota project** (día del taller) | Ejecuta `gcloud auth application-default set-quota-project TU_ID_DE_PROYECTO` |
 | `429 RESOURCE_EXHAUSTED` | Demasiadas peticiones a la vez. El agente reintenta solo; espera unos segundos y vuelve a probar |
 | `Model Armor check failed` | Vuelve a ejecutar `bash setup/setup.sh TU_ID_DE_PROYECTO`: crea las plantillas que falten |
 

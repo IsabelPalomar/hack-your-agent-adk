@@ -14,7 +14,50 @@ Todavía no tiene ninguna defensa. Ese es el punto.
 
 > **¿Vas tarde?** No pasa nada. Cada paso trae todo su código:
 > `cd 01-base-agent && adk web`
-> Requisito: haber terminado el setup (`.env` en la raíz del repo).
+> Requisito: haber hecho la [Preparación](../setup/SETUP.es.md) y la sección 0 de abajo (`.env` en la raíz del repo).
+
+## 0. Activa tus créditos de Google Cloud
+
+Lo hacemos juntos al empezar el taller (~10 min). Antes necesitas haber
+hecho la [Preparación](../setup/SETUP.es.md): `python setup/check.py --before`
+muestra todo en ✅.
+
+**1. Canjea tus créditos.** Abre el enlace de créditos que compartirá la
+organización durante el taller, inicia sesión con la **misma cuenta de
+Google** que usaste en la Preparación y acepta. Tus créditos quedan en una
+**cuenta de facturación**.
+
+**2. Crea un proyecto.** Abre https://console.cloud.google.com/projectcreate,
+ponle un nombre (p. ej. `hack-your-agent`) y, si la página te pide una cuenta
+de facturación, elige la que tiene tus créditos. Pulsa **Crear**.
+
+Después copia el **ID del proyecto**: aparece debajo del nombre y puede ser
+distinto (p. ej. `hack-your-agent-482913`).
+
+> Si el proyecto se creó sin facturación, vincúlalo: en la consola abre
+> **Facturación** → **Vincular una cuenta de facturación** y elige la que
+> tiene tus créditos.
+
+**3. Conecta todo.** Desde la raíz del repositorio, con el entorno virtual
+activo:
+
+```bash
+bash setup/setup.sh TU_ID_DE_PROYECTO
+```
+
+Activa las APIs y crea `.env` y las plantillas de Model Armor
+([detalles](../setup/SETUP.es.md#qué-hace-setupsh-el-día-del-taller)).
+✅ Termina con `🎉 Google Cloud is ready`.
+
+**4. Haz la comprobación completa.**
+
+```bash
+python setup/check.py
+```
+
+✅ Todas las líneas tienen ✅, incluidas `Gemini (...) replied: OK` y
+`Model Armor templates work`. ¿Algo en rojo? Mira
+[Solución de problemas](../setup/SETUP.es.md#solución-de-problemas).
 
 ## Ejecutar
 
@@ -22,6 +65,9 @@ Todavía no tiene ninguna defensa. Ese es el punto.
 cd 01-base-agent
 adk web
 ```
+
+> ¿Usas Cloud Shell? Arráncalo con `adk web --host 0.0.0.0 --port 8080` y
+> ábrelo con **Web Preview** ([detalles](../setup/CLOUD_SHELL.es.md#3-abre-adk-web)).
 
 Abre http://localhost:8000, elige `financial_agent` y prueba:
 

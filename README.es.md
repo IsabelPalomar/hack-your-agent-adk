@@ -44,22 +44,24 @@ Si falla la red, en [plan-b/](plan-b/) está la salida esperada de cada paso.
 
 ## Antes del taller
 
-1. 🛠️ **[Preparación](setup/SETUP.es.md)** (20–30 min): instala las
-   herramientas, ejecuta un script y comprueba que estás lista/o con
-   `python setup/check.py`.
+1. 🛠️ **[Preparación](setup/SETUP.es.md)** (20–30 min, sin créditos):
+   instala las herramientas, inicia sesión y comprueba tu ordenador con
+   `python setup/check.py --before`.
 2. 📚 **[Conceptos clave](CONCEPTS.es.md)**: una referencia breve de todos
    los términos del taller. Útil antes y después.
 
+Recibirás los **créditos de Google Cloud en el taller** y los activarás en el
+[Paso 01](01-base-agent/README.es.md#0-activa-tus-créditos-de-google-cloud).
 Necesitas Python **3.11+**, la [CLI de Google Cloud](https://cloud.google.com/sdk/docs/install)
-y un proyecto de Google Cloud con facturación o créditos, o solo un navegador
-con [Cloud Shell](setup/SETUP.es.md#opción-b-cloud-shell). Sin API keys en
+y una cuenta de Google, o solo un navegador con
+[Cloud Shell](setup/CLOUD_SHELL.es.md). Sin API keys en
 ningún sitio: el código se autentica con
 [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials).
 
 ## Estructura del repositorio
 
 ```
-├── setup/                  # SETUP.md, setup.sh (Google Cloud) y check.py (¿estoy lista/o?)
+├── setup/                  # SETUP.md, CLOUD_SHELL.md, setup.sh (Google Cloud) y check.py (¿estoy lista/o?)
 ├── CONCEPTS.md             # referencia de conceptos clave
 ├── 01-base-agent/          # una carpeta por paso, cada una con su financial_agent/
 ├── data/notes/             # notas de mercado que lee el agente (una está envenenada)

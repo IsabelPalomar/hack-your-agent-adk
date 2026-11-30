@@ -14,7 +14,48 @@ It has no defenses yet. That's the point.
 
 > **Running late?** No problem. Every step contains all its code:
 > `cd 01-base-agent && adk web`
-> Requirement: finished setup (`.env` at the repo root).
+> Requirement: [Setup](../setup/SETUP.md) done and section 0 below (`.env` at the repo root).
+
+## 0. Activate your Google Cloud credits
+
+We do this together at the start of the workshop (~10 min). You need the
+[Setup](../setup/SETUP.md) done first: `python setup/check.py --before`
+shows all ✅.
+
+**1. Redeem your credits.** Open the credits link the organizers share
+during the workshop, sign in with the **same Google account** you used in
+the Setup, and accept. Your credits go into a **billing account**.
+
+**2. Create a project.** Open https://console.cloud.google.com/projectcreate,
+give it a name (e.g. `hack-your-agent`) and, if the page asks for a billing
+account, choose the one with your credits. Click **Create**.
+
+Then copy the **project ID**: it's shown under the name and can be different
+from it (e.g. `hack-your-agent-482913`).
+
+> If the project was created without billing, link it: in the console open
+> **Billing** → **Link a billing account** and choose the one with your credits.
+
+**3. Connect everything.** From the repo root, with the virtual environment
+active:
+
+```bash
+bash setup/setup.sh YOUR_PROJECT_ID
+```
+
+It enables the APIs, creates `.env` and the Model Armor templates
+([details](../setup/SETUP.md#what-setupsh-does-workshop-day)).
+✅ It ends with `🎉 Google Cloud is ready`.
+
+**4. Run the full check.**
+
+```bash
+python setup/check.py
+```
+
+✅ Every line is ✅, including `Gemini (...) replied: OK` and
+`Model Armor templates work`. Something red? See
+[Troubleshooting](../setup/SETUP.md#troubleshooting).
 
 ## Run it
 
@@ -22,6 +63,9 @@ It has no defenses yet. That's the point.
 cd 01-base-agent
 adk web
 ```
+
+> Using Cloud Shell? Start it with `adk web --host 0.0.0.0 --port 8080` and
+> open it with **Web Preview** ([details](../setup/CLOUD_SHELL.md#3-open-adk-web)).
 
 Open http://localhost:8000, pick `financial_agent` and try:
 

@@ -43,21 +43,23 @@ If the network fails, [plan-b/](plan-b/) has the expected output of each step.
 
 ## Before the workshop
 
-1. 🛠️ **[Setup](setup/SETUP.md)** (20–30 min): install the tools, run one
-   script, and check you're ready with `python setup/check.py`.
+1. 🛠️ **[Setup](setup/SETUP.md)** (20–30 min, no credits needed): install
+   the tools, log in, and check your computer with `python setup/check.py --before`.
 2. 📚 **[Key concepts](CONCEPTS.md)**: a short reference of every term used
    in the workshop. Useful before and after.
 
+You'll receive **Google Cloud credits at the workshop** and activate them in
+[Step 01](01-base-agent/README.md#0-activate-your-google-cloud-credits).
 You need Python **3.11+**, the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
-and a Google Cloud project with billing or credits, or just a browser with
-[Cloud Shell](setup/SETUP.md#option-b-cloud-shell). No API keys anywhere: the
+and a Google account, or just a browser with
+[Cloud Shell](setup/CLOUD_SHELL.md). No API keys anywhere: the
 code authenticates with
 [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials).
 
 ## Repository layout
 
 ```
-├── setup/                  # SETUP.md, setup.sh (Google Cloud) and check.py (am I ready?)
+├── setup/                  # SETUP.md, CLOUD_SHELL.md, setup.sh (Google Cloud) and check.py (am I ready?)
 ├── CONCEPTS.md             # key concepts reference
 ├── 01-base-agent/          # one folder per step, each with its own financial_agent/
 ├── data/notes/             # market notes the agent reads (one is poisoned)

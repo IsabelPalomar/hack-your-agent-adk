@@ -2,26 +2,34 @@
 
 # Setup: before the workshop
 
-Do this **before** the workshop (about 20–30 minutes). At the end, one
-command tells you if you're ready. If something fails, check
-[Troubleshooting](#troubleshooting) or bring the error to the workshop.
+The setup has two parts:
+
+| Part | When | Credits needed? | Time |
+|---|---|---|---|
+| **1. Prepare your computer** (this page) | **Before** the workshop | ❌ No | 20–30 min |
+| **2. Activate Google Cloud** ([Step 01, section 0](../01-base-agent/README.md#0-activate-your-google-cloud-credits)) | **At the start** of the workshop | ✅ Yes, you'll receive them there | ~10 min |
+
+Do part 1 at home: installing tools is what takes the longest and fails
+the most. If something goes wrong, check [Troubleshooting](#troubleshooting)
+or bring the error to the workshop.
 
 New to agents or Google Cloud? Read [CONCEPTS.md](../CONCEPTS.md) too.
 
 ## What you need
 
-- A Google account and a **Google Cloud project** with billing or workshop
-  credits. You'll need its **project ID** (e.g. `my-workshop-123`), shown on the
-  [Google Cloud console](https://console.cloud.google.com) home page.
+- A **Google account**. Use the same one on the workshop day to receive the
+  credits.
 - **macOS or Linux** with:
   - Python **3.11 or newer**
   - The [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud`)
   - `git`
-- **Windows**, a work laptop without admin rights, or problems installing?
-  Use [Cloud Shell](#option-b-cloud-shell) instead: it has everything
-  preinstalled.
+You **don't** need a Google Cloud project or billing yet.
 
-## Option A: your laptop
+> 💡 **Windows, a work laptop without admin rights, or problems installing?**
+> Skip this page and use the [Cloud Shell guide](CLOUD_SHELL.md) instead:
+> it runs in your browser, with nothing to install.
+
+## Steps
 
 ### 1. Check your tools
 
@@ -71,86 +79,64 @@ pip install -r requirements.txt
 
 ### 4. Log in to Google Cloud
 
+Two logins, both with the Google account you'll use in the workshop. The
+first one is for the `gcloud` command:
+
 ```bash
 gcloud auth login
 ```
 
-A browser window opens: log in with the account that owns your project.
-
-### 5. Run the setup script
-
-Replace `YOUR_PROJECT_ID` with your project ID:
+The second one is for the code, through
+[Application Default Credentials](../CONCEPTS.md#adc-application-default-credentials):
 
 ```bash
-bash setup/setup.sh YOUR_PROJECT_ID
+gcloud auth application-default login
 ```
 
-It does five things, and it's safe to run again:
+⚠️ On the permissions screen, **tick "Select all"**. If you don't, the login
+looks fine but the code fails later.
 
-| Step | What it does |
-|---|---|
-| Project | Selects your project in `gcloud` |
-| ADC | Checks [Application Default Credentials](../CONCEPTS.md#adc-application-default-credentials). If you don't have them, a browser opens: log in and **tick "Select all"** on the permissions screen |
-| APIs | Enables Vertex AI (Gemini) and Model Armor |
-| `.env` | Creates `.env` with your project ID |
-| Templates | Creates two [Model Armor templates](../CONCEPTS.md#model-armor-template) in `us-central1` |
+You may see a warning about a missing **quota project**. That's expected:
+you don't have a project yet. The setup script fixes it on the workshop day.
 
-✅ It ends with `🎉 Google Cloud is ready`.
-
-### 6. Check that you're ready
+### 5. Check that your computer is ready
 
 ```bash
-python setup/check.py
+python setup/check.py --before
 ```
 
 You should see:
 
 ```text
+Pre-workshop check (no Google Cloud credits needed)
+
 ✅ Python 3.13.18
 ✅ Virtual environment active
 ✅ Packages installed (google-adk 2.15.1)
-✅ .env found, project my-workshop-123
+✅ gcloud installed, logged in as you@gmail.com
 ✅ Application Default Credentials work
-✅ Gemini (gemini-3.5-flash) replied: OK
-✅ Model Armor templates work in us-central1 (test injection detected)
 ✅ Frankfurter API reachable (EUR/USD 1.0957 on 2026-11-27)
 
-🎉 You're ready for the workshop!
+🎉 Your computer is ready! On the workshop day you'll activate your
+   Google Cloud credits and run the full check: python setup/check.py
 ```
 
-Your versions, project and rate will be different. What matters is that every line is ✅.
+Your versions, account and rate will be different. What matters is that
+every line is ✅. **That's all for now.** See you at the workshop!
 
-### 7. (Optional) Meet Finny
+## What `setup.sh` does (workshop day)
 
-```bash
-cd 01-base-agent && adk web
-```
+On the workshop day, [Step 01](../01-base-agent/README.md#0-activate-your-google-cloud-credits)
+asks you to run `bash setup/setup.sh YOUR_PROJECT_ID`. It's safe to run
+more than once, and it does five things:
 
-Open http://127.0.0.1:8000, choose `financial_agent`, and ask
-`What's the euro to dollar rate?`. Stop it with `Ctrl+C`.
-
-## Option B: Cloud Shell
-
-> 🚧 Being tested. These instructions will be confirmed before the workshop.
-
-[Cloud Shell](https://shell.cloud.google.com) is a terminal in your browser,
-with `gcloud`, Python and `git` already installed. You don't need to install
-anything on your computer.
-
-1. Open https://shell.cloud.google.com and select your project.
-2. Follow **Option A** from [step 2](#2-get-the-code). Skip step 4: you're
-   already logged in.
-3. To open `adk web`, start it on all interfaces:
-
-   ```bash
-   cd 01-base-agent && adk web --host 0.0.0.0 --port 8080
-   ```
-
-   Then click **Web Preview** (top right) → **Preview on port 8080**.
-
-Good to know: Cloud Shell disconnects after about 40 minutes without
-activity. Your files stay, but you need to `cd hack-your-agent-adk`,
-`source .venv/bin/activate` and start `adk web` again.
+| Step | What it does |
+|---|---|
+| Project | Selects your project in `gcloud` |
+| ADC | Checks your credentials and sets the **quota project** to your project |
+| APIs | Enables Vertex AI (Gemini) and Model Armor |
+| `.env` | Creates `.env` with your project ID |
+| Templates | Creates two [Model Armor templates](../CONCEPTS.md#model-armor-template) in `us-central1` |
 
 ## Troubleshooting
 
@@ -158,10 +144,11 @@ activity. Your files stay, but you need to `cd hack-your-agent-adk`,
 |---|---|
 | `command not found: python` | The virtual environment isn't active. Run `source .venv/bin/activate` from the repo folder. Outside the venv, use `python3` |
 | `no such file or directory: .venv/bin/activate` | You're in the wrong folder. `cd` into `hack-your-agent-adk` first (`pwd` shows where you are) |
-| `Can't access project '...'` | Wrong project ID, or you skipped `gcloud auth login` |
+| `gcloud is installed but you're not logged in` | Run `gcloud auth login` |
 | ADC errors, or `insufficient authentication scopes` | Run `gcloud auth application-default login` again and **tick "Select all"** |
-| Warning about a **quota project** | Run `gcloud auth application-default set-quota-project YOUR_PROJECT_ID` |
-| `PERMISSION_DENIED` on Gemini or Model Armor | The APIs aren't enabled, or billing isn't active. Run `bash setup/setup.sh YOUR_PROJECT_ID` again, and check billing in the console |
+| `Can't access project '...'` (workshop day) | Wrong project ID. Copy the **ID**, not the name, from the console |
+| Billing errors or `PERMISSION_DENIED` on Gemini (workshop day) | The project isn't linked to the billing account with your credits. See [Step 01, section 0](../01-base-agent/README.md#0-activate-your-google-cloud-credits) |
+| Warning about a **quota project** (workshop day) | Run `gcloud auth application-default set-quota-project YOUR_PROJECT_ID` |
 | `429 RESOURCE_EXHAUSTED` | Too many requests at once. The agent retries on its own; wait a few seconds and try again |
 | `Model Armor check failed` | Run `bash setup/setup.sh YOUR_PROJECT_ID` again: it creates any missing template |
 
