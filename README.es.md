@@ -45,7 +45,7 @@ Si falla la red, en [plan-b/](plan-b/) está la salida esperada de cada paso.
 ## Antes del taller
 
 1. 🛠️ **[Preparación](setup/SETUP.es.md)** (20–30 min, sin créditos):
-   instala las herramientas, inicia sesión y comprueba tu ordenador con
+   instala las herramientas, inicia sesión y verifica tu computadora con
    `python setup/check.py --before`.
 2. 📚 **[Conceptos clave](CONCEPTS.es.md)**: una referencia breve de todos
    los términos del taller. Útil antes y después.

@@ -95,7 +95,7 @@ prompts sin la interfaz.
 
 ### Sesión
 Una conversación. Tiene un ID, su lista de eventos y su estado. Todo el
-historial se envía al modelo en cada llamada, por eso pulsamos
+historial se envía al modelo en cada llamada, por eso damos clic en
 **New Session** antes de cada demo.
 
 ### Evento

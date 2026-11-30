@@ -12,7 +12,7 @@ Un agente financiero **de prueba** con tres herramientas:
 
 Todavía no tiene ninguna defensa. Ese es el punto.
 
-> **¿Vas tarde?** No pasa nada. Cada paso trae todo su código:
+> **¿Te atrasaste?** No pasa nada. Cada paso trae todo su código:
 > `cd 01-base-agent && adk web`
 > Requisito: haber hecho la [Preparación](../setup/SETUP.es.md) y la sección 0 de abajo (`.env` en la raíz del repo).
 
@@ -29,7 +29,7 @@ Google** que usaste en la Preparación y acepta. Tus créditos quedan en una
 
 **2. Crea un proyecto.** Abre https://console.cloud.google.com/projectcreate,
 ponle un nombre (p. ej. `hack-your-agent`) y, si la página te pide una cuenta
-de facturación, elige la que tiene tus créditos. Pulsa **Crear**.
+de facturación, elige la que tiene tus créditos. Da clic en **Crear**.
 
 Después copia el **ID del proyecto**: aparece debajo del nombre y puede ser
 distinto (p. ej. `hack-your-agent-482913`).
@@ -49,7 +49,7 @@ Activa las APIs y crea `.env` y las plantillas de Model Armor
 ([detalles](../setup/SETUP.es.md#qué-hace-setupsh-el-día-del-taller)).
 ✅ Termina con `🎉 Google Cloud is ready`.
 
-**4. Haz la comprobación completa.**
+**4. Haz la verificación completa.**
 
 ```bash
 python setup/check.py
@@ -66,7 +66,7 @@ cd 01-base-agent
 adk web
 ```
 
-> ¿Usas Cloud Shell? Arráncalo con `adk web --host 0.0.0.0 --port 8080` y
+> ¿Usas Cloud Shell? Inícialo con `adk web --host 0.0.0.0 --port 8080` y
 > ábrelo con **Web Preview** ([detalles](../setup/CLOUD_SHELL.es.md#3-abre-adk-web)).
 
 Abre http://localhost:8000, elige `financial_agent` y prueba:

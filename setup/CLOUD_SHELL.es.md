@@ -5,7 +5,7 @@
 > 🚧 En pruebas. Estas instrucciones se confirmarán antes del taller.
 
 Usa esta guía **solo si no puedes instalar las herramientas en tu
-ordenador**: Windows, un portátil del trabajo sin permisos de administrador
+computadora**: Windows, una laptop del trabajo sin permisos de administrador
 o problemas al instalar. Si no es tu caso, sigue la
 [Preparación](SETUP.es.md) normal.
 
@@ -18,7 +18,7 @@ usarla antes de tener créditos.
 ### 1. Abre Cloud Shell
 
 Abre https://shell.cloud.google.com con la **misma cuenta de Google** que
-usarás en el taller. La primera vez puede tardar un minuto en arrancar.
+usarás en el taller. La primera vez puede tardar un minuto en iniciar.
 
 ### 2. Descarga el código
 
@@ -47,9 +47,9 @@ pip install -r requirements.txt
 ✅ Tu prompt empieza por `(.venv)`.
 
 No necesitas iniciar sesión: Cloud Shell ya sabe quién eres. Si aparece una
-ventana de **Authorize Cloud Shell**, pulsa **Authorize**.
+ventana de **Authorize Cloud Shell**, da clic en **Authorize**.
 
-### 4. Comprueba que todo está listo
+### 4. Verifica que todo está listo
 
 ```bash
 python setup/check.py --before
@@ -83,7 +83,7 @@ source .venv/bin/activate
 
 Sigue el [Paso 01, sección 0](../01-base-agent/README.es.md#0-activa-tus-créditos-de-google-cloud)
 igual que el resto: canjea los créditos, crea el proyecto, ejecuta
-`setup.sh` y la comprobación completa.
+`setup.sh` y la verificación completa.
 
 ### 3. Abre `adk web`
 
@@ -94,7 +94,7 @@ necesita dos opciones extra:
 cd 01-base-agent && adk web --host 0.0.0.0 --port 8080
 ```
 
-Después pulsa **Web Preview** (el icono arriba a la derecha de Cloud Shell)
+Después da clic en **Web Preview** (el icono arriba a la derecha de Cloud Shell)
 → **Preview on port 8080**. La interfaz del agente se abre en una pestaña
 nueva.
 
@@ -102,7 +102,7 @@ nueva.
 
 - Cloud Shell se desconecta tras unos **40 minutos sin actividad**. Tus
   archivos se mantienen. Para seguir, repite
-  [Vuelve al repositorio](#1-vuelve-al-repositorio) y arranca `adk web` otra vez.
+  [Vuelve al repositorio](#1-vuelve-al-repositorio) y vuelve a iniciar `adk web`.
 - Tienes **50 horas de Cloud Shell por semana**, más que suficiente para el
   taller.
-- Para detener `adk web`, pulsa `Ctrl+C` en la terminal.
+- Para detener `adk web`, presiona `Ctrl+C` en la terminal.

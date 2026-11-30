@@ -6,7 +6,7 @@ La preparación tiene dos partes:
 
 | Parte | Cuándo | ¿Necesita créditos? | Tiempo |
 |---|---|---|---|
-| **1. Prepara tu ordenador** (esta página) | **Antes** del taller | ❌ No | 20–30 min |
+| **1. Prepara tu computadora** (esta página) | **Antes** del taller | ❌ No | 20–30 min |
 | **2. Activa Google Cloud** ([Paso 01, sección 0](../01-base-agent/README.es.md#0-activa-tus-créditos-de-google-cloud)) | **Al empezar** el taller | ✅ Sí, los recibirás allí | ~10 min |
 
 Haz la parte 1 en casa: instalar herramientas es lo que más tarda y lo que
@@ -26,14 +26,14 @@ más falla. Si algo sale mal, revisa
   - `git`
 Todavía **no** necesitas un proyecto de Google Cloud ni facturación.
 
-> 💡 **¿Windows, un portátil del trabajo sin permisos de administrador o
+> 💡 **¿Windows, una laptop del trabajo sin permisos de administrador o
 > problemas al instalar?** Sáltate esta página y usa la
 > [guía de Cloud Shell](CLOUD_SHELL.es.md): funciona en tu navegador, sin
 > instalar nada.
 
 ## Pasos
 
-### 1. Comprueba tus herramientas
+### 1. Verifica tus herramientas
 
 ```bash
 python3 --version
@@ -62,7 +62,7 @@ cd hack-your-agent-adk
 ### 3. Crea un entorno virtual e instala los paquetes
 
 Un entorno virtual (`.venv`) mantiene los paquetes de este proyecto separados
-del resto de tu ordenador.
+del resto de tu computadora.
 
 ```bash
 python3 -m venv .venv
@@ -101,7 +101,7 @@ el inicio de sesión parece correcto pero el código falla después.
 Puede que veas un aviso de que falta un **quota project**. Es normal: todavía
 no tienes proyecto. El script de preparación lo arregla el día del taller.
 
-### 5. Comprueba que tu ordenador está listo
+### 5. Verifica que tu computadora está lista
 
 ```bash
 python setup/check.py --before
@@ -136,7 +136,7 @@ varias veces sin problema, y hace cinco cosas:
 | Paso | Qué hace |
 |---|---|
 | Proyecto | Selecciona tu proyecto en `gcloud` |
-| ADC | Comprueba tus credenciales y configura tu proyecto como **quota project** |
+| ADC | Verifica tus credenciales y configura tu proyecto como **quota project** |
 | APIs | Activa Vertex AI (Gemini) y Model Armor |
 | `.env` | Crea `.env` con el ID de tu proyecto |
 | Plantillas | Crea dos [plantillas de Model Armor](../CONCEPTS.es.md#plantilla-de-model-armor) en `us-central1` |
