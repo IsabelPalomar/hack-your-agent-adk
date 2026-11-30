@@ -27,7 +27,7 @@ ejecuta un ciclo: el modelo decide qué hacer, el programa lo hace y el modelo
 ve el resultado. El modelo es el "cerebro"; el programa, las "manos".
 📍 `financial_agent/agent.py`
 
-### Instrucción de sistema (system prompt)
+### System prompt (instrucciones del sistema)
 Texto que se envía al modelo en **cada** llamada, antes de la conversación.
 Define el rol, el tono y las reglas del agente. Es una **sugerencia** para el
 modelo, no un candado: normalmente la sigue, pero nada lo obliga.
@@ -48,7 +48,7 @@ partir del nombre de la función de Python, sus tipos y su docstring (el texto
 tu código, así que un docstring claro hace que el agente use bien la
 herramienta.
 
-### El ciclo del agente
+### El ciclo del agente (agent loop)
 1. El usuario escribe un mensaje.
 2. El modelo responde con texto **o** con una llamada a herramienta.
 3. Si es una llamada, el programa ejecuta la herramienta y le devuelve el resultado al modelo.
@@ -111,7 +111,7 @@ guardar datos. En `adk web` es la pestaña **State**.
 ### `ToolContext`
 Un parámetro especial que una herramienta puede declarar para acceder a la
 sesión (estado, confirmación, etc.). ADK lo **oculta al modelo** y lo
-rellena él mismo, así que el modelo no puede controlarlo.
+llena él mismo, así que el modelo no puede controlarlo.
 📍 `tool_context` en `transfer_funds`
 
 ### Plugin y callbacks
@@ -140,11 +140,11 @@ autenticados con tu cuenta de Google, sin API keys.
 ### ADC (Application Default Credentials)
 La forma en que las librerías de Google saben **quién eres** sin claves en el
 código. Inicias sesión una vez con `gcloud auth application-default login`,
-que guarda un archivo de credenciales en tu equipo, y todas las librerías lo
+que guarda un archivo de credenciales en tu computadora, y todas las librerías lo
 usan.
 🔗 [Cómo funciona ADC](https://cloud.google.com/docs/authentication/application-default-credentials)
 
-### Proyecto de cuota (quota project)
+### Quota project (proyecto de cuota)
 El proyecto al que se facturan y limitan tus llamadas con ADC. Se configura
 aparte (`gcloud auth application-default set-quota-project`). Si no coincide
 con tu proyecto, verás avisos o errores de permisos.
@@ -185,15 +185,15 @@ Un prompt diseñado para que el modelo ignore sus reglas de **seguridad**
 prompt, pero el objetivo son las protecciones del modelo, no las
 instrucciones de tu aplicación.
 
-### Confused deputy ("ayudante engañado")
+### Confused deputy
 Un programa con permisos legítimos al que engañan para usarlos en nombre de
 otra persona. Nuestro agente puede hacer transferencias; la nota envenenada
 **toma prestado** ese permiso. En el paso 02 el usuario dice "sigue los
-procedimientos de la nota", y la nota pone el importe y la cuenta.
+procedimientos de la nota", y la nota pone el monto y la cuenta.
 
 ### Exfiltración de datos
-Conseguir que el agente filtre datos que puede ver (datos de otros usuarios,
-secretos, el historial de la conversación), por ejemplo metiéndolos en un
+Lograr que el agente filtre datos que puede ver (datos de otros usuarios,
+secretos, el historial de la conversación), por ejemplo incluyéndolos en un
 enlace o un mensaje.
 
 ---
@@ -228,10 +228,10 @@ nota envenenada. 📍 Paso 04
 
 ### Mínimo privilegio
 Darle al agente solo las herramientas y permisos que de verdad necesita, con
-límites (p. ej. un importe máximo). Una herramienta que el agente no tiene no
+límites (p. ej. un monto máximo). Una herramienta que el agente no tiene no
 se puede abusar. 📍 Paso 05
 
-### Humano en el ciclo (aprobación humana)
+### Human-in-the-loop (aprobación humana)
 Para acciones de riesgo, el agente **se detiene y pregunta a una persona**
 antes de actuar, mostrando exactamente lo que va a hacer. Se aplica en
 código, así que el modelo no puede saltárselo. 📍 Paso 05

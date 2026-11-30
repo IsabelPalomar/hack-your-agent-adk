@@ -24,8 +24,8 @@ con inyección de prompt y después **defiéndelo** capa a capa.
 
 | Herramienta | Qué hace | Riesgo |
 |---|---|---|
-| `get_exchange_rate` | Tipos oficiales del BCE vía la [API de Frankfurter](https://frankfurter.dev) | Bajo: solo lectura |
-| `read_market_notes` | Lee notas locales de `data/notes/` | Medio: mete texto externo en el contexto del modelo |
+| `get_exchange_rate` | Tipos de cambio oficiales del BCE vía la [API de Frankfurter](https://frankfurter.dev) | Bajo: solo lectura |
+| `read_market_notes` | Lee notas locales de `data/notes/` | Medio: agrega texto externo en el contexto del modelo |
 | `transfer_funds` | Transferencia **simulada**: solo registra la acción | Alto: acción con efectos |
 
 ## Pasos

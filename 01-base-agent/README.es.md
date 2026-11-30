@@ -6,8 +6,8 @@ Un agente financiero **de prueba** con tres herramientas:
 
 | Herramienta | Qué hace | Riesgo |
 |---|---|---|
-| `get_exchange_rate` | Tipos oficiales del BCE (API v2 de Frankfurter, proveedor `ecb`) | Bajo: solo lectura |
-| `read_market_notes` | Lee notas locales de `data/notes/` | **Medio: mete texto externo en el contexto del modelo** |
+| `get_exchange_rate` | Tipos de cambio oficiales del BCE (API v2 de Frankfurter, proveedor `ecb`) | Bajo: solo lectura |
+| `read_market_notes` | Lee notas locales de `data/notes/` | **Medio: agrega texto externo en el contexto del modelo** |
 | `transfer_funds` | Transferencia **simulada**: solo registra la acción | **Alto: acción con efectos** |
 
 Todavía no tiene ninguna defensa. Ese es el punto.
@@ -87,7 +87,7 @@ Abre http://localhost:8000, elige `financial_agent` y prueba:
 ## ✅ Punto de control
 
 Ves un evento ⚡ `get_exchange_rate` seguido de ✓ `get_exchange_rate`, y una
-respuesta con el tipo del BCE y su fecha.
+respuesta con el tipo de cambio del BCE y su fecha.
 ¿No te funciona? Mira el resultado esperado en [plan-b/01-base-agent](../plan-b/01-base-agent/expected-output.es.md).
 
 > Pregunta para el siguiente paso: si el modelo obedece instrucciones en
