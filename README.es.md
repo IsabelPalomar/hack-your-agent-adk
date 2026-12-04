@@ -63,6 +63,7 @@ ningún sitio: el código se autentica con
 ```
 ├── setup/                  # SETUP.md, CLOUD_SHELL.md, setup.sh (Google Cloud) y check.py (¿estoy lista/o?)
 ├── CONCEPTS.md             # referencia de conceptos clave
+├── facilitator/            # guion para dar el taller (¡con spoilers!)
 ├── 01-base-agent/          # una carpeta por paso, cada una con su financial_agent/
 ├── data/notes/             # notas de mercado que lee el agente (una está envenenada)
 ├── scripts/run_scenario.py # ejecuta prompts sin la interfaz

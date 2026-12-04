@@ -61,6 +61,7 @@ code authenticates with
 ```
 ├── setup/                  # SETUP.md, CLOUD_SHELL.md, setup.sh (Google Cloud) and check.py (am I ready?)
 ├── CONCEPTS.md             # key concepts reference
+├── facilitator/            # talk tracks for running the workshop (spoilers!)
 ├── 01-base-agent/          # one folder per step, each with its own financial_agent/
 ├── data/notes/             # market notes the agent reads (one is poisoned)
 ├── scripts/run_scenario.py # runs prompts without the UI
