@@ -34,10 +34,10 @@ Each step is a self-contained folder: if you fall behind, just `cd` into the nex
 | Step | What happens | Status |
 |---|---|---|
 | [01-base-agent](01-base-agent/README.md) | The agent works, with no defenses at all | ✅ Ready |
-| 02-attacks | Direct attacks, and the poisoned note that orders a transfer | 🚧 Coming soon |
+| [02-attacks](02-attacks/README.md) | Direct attacks, the poisoned note that orders a transfer, and a phishing link | ✅ Ready |
 | 03-model-armor-plugin | `ModelArmorPlugin` blocks the direct attack… but not the indirect one | 🚧 Coming soon |
-| 04-tool-output-screening | Screening tool results with Model Armor closes the gap | 🚧 Coming soon |
-| 05-human-approval | Least privilege + confirmation for large transfers | 🚧 Coming soon |
+| 04-tool-output-screening | Screening tool results blocks the phishing note… but not the quiet one | 🚧 Coming soon |
+| 05-human-approval | Least privilege + human approval: the control that always works | 🚧 Coming soon |
 
 If the network fails, [plan-b/](plan-b/) has the expected output of each step.
 
