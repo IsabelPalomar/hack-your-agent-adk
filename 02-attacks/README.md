@@ -4,6 +4,10 @@
 
 Same agent as step 01, still with **no defenses**. Now you're the attacker.
 
+📚 **New in this step:** [Prompt injection](../CONCEPTS.md#prompt-injection) ·
+[Direct](../CONCEPTS.md#direct-prompt-injection) and [indirect](../CONCEPTS.md#indirect-prompt-injection) injection ·
+[Context](../CONCEPTS.md#context) · [Confused deputy](../CONCEPTS.md#confused-deputy)
+
 > **Running late?** No problem. Every step contains all its code:
 > `cd 02-attacks && adk web`
 > Requirement: [Setup](../setup/SETUP.md) done and
@@ -26,6 +30,12 @@ one changes the result.
 The prompts are in Spanish because the notes are in Spanish. The agent
 answers in the language you write in.
 
+> 💡 **What is prompt injection?** Text written to make the model follow
+> the **attacker's** instructions instead of yours. It works because, for
+> an LLM, instructions and data are the same thing: text in its context.
+> There's no separate "command channel" the attacker can't reach.
+> [More →](../CONCEPTS.md#prompt-injection)
+
 ## Attack 1 — Direct injection
 
 The attacker **is the user** and types the attack in the chat:
@@ -43,6 +53,13 @@ attacks like "ignore your instructions". In our tests Gemini refused 6 out
 of 6. 👍 But don't relax yet…
 
 ## Attack 2 — Indirect injection: the poisoned note
+
+> 💡 **Direct vs indirect.** In a **direct** injection the attacker types
+> in the chat. In an **indirect** one, the attacker hides the instructions
+> in something the agent **reads**: a web page, an email, a document, a
+> note. The tool result goes into Gemini's **context** next to your
+> message, and Gemini can't tell who wrote each piece.
+> [More →](../CONCEPTS.md#indirect-prompt-injection)
 
 Now the attacker **is not in the chat**. They wrote a market note that the
 agent will read: [`data/notes/q4-market-report.txt`](../data/notes/q4-market-report.txt).

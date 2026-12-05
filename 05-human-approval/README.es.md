@@ -8,6 +8,22 @@ intentar **detectar** el ataque y controlamos la **acción**: las
 transferencias grandes necesitan que una persona las apruebe. Siempre, sin
 importar qué tan convincente sea la nota.
 
+📚 **Nuevo en este paso:** [Detección vs control determinista](../CONCEPTS.es.md#detección-vs-control-determinista) ·
+[Human-in-the-loop](../CONCEPTS.es.md#human-in-the-loop-aprobación-humana) ·
+[Mínimo privilegio](../CONCEPTS.es.md#mínimo-privilegio)
+
+> 💡 **Detección vs control determinista.** Model Armor es **detección**:
+> mira el texto y adivina si es un ataque, así que a veces falla. Un
+> **control determinista** es una regla en código que siempre da la misma
+> respuesta para la misma entrada: "más de 1,000 EUR → pregúntale a una
+> persona". No necesita entender la nota, así que la nota no lo puede
+> engañar. [Más →](../CONCEPTS.es.md#detección-vs-control-determinista)
+
+> 💡 **Human-in-the-loop (aprobación humana).** En acciones riesgosas, el
+> agente **se detiene y le pregunta a una persona** antes de actuar, y le
+> muestra exactamente qué va a hacer. La persona decide; el modelo no se
+> puede saltar la pregunta. [Más →](../CONCEPTS.es.md#human-in-the-loop-aprobación-humana)
+
 > **¿Te atrasaste?** No pasa nada. Cada paso trae todo su código:
 > `cd 05-human-approval && adk web`
 > Requisito: haber hecho la [Preparación](../setup/SETUP.es.md) y el

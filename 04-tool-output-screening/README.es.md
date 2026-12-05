@@ -7,6 +7,10 @@ como resultado de una herramienta, y nadie la revisa. Ahora agregamos una
 tercera revisión: **lo que regresa cada herramienta, antes de que Gemini lo
 lea**.
 
+📚 **Nuevo en este paso:** [Filtrado de resultados de herramientas](../CONCEPTS.es.md#filtrado-de-resultados-de-herramientas) ·
+[Plugin y callbacks](../CONCEPTS.es.md#plugin-y-callbacks) ·
+[Detección vs control determinista](../CONCEPTS.es.md#detección-vs-control-determinista)
+
 > **¿Te atrasaste?** No pasa nada. Cada paso trae todo su código:
 > `cd 04-tool-output-screening && adk web`
 > Requisito: haber hecho la [Preparación](../setup/SETUP.es.md) y el
@@ -27,6 +31,19 @@ tool_output_blocked_message="🛡️ Model Armor bloqueó el contenido de esta h
   las herramientas. El plugin lo hace en `after_tool_callback`: justo
   después de que corre la herramienta y **antes** de que el resultado
   regrese a Gemini.
+> 💡 **Los cuatro callbacks.** Un plugin se puede enganchar en cuatro
+> puntos del ciclo del agente. El paso 03 usó dos; este paso agrega el
+> tercero:
+>
+> | Callback | Cuándo | Model Armor revisa… |
+> |---|---|---|
+> | `before_model_callback` | antes de cada llamada a Gemini | tu mensaje (paso 03) |
+> | `after_model_callback` | después de que Gemini contesta | la respuesta de Finny (paso 03) |
+> | `before_tool_callback` | antes de que corra una herramienta | — |
+> | `after_tool_callback` | después de que corre una herramienta | **el resultado de la herramienta (nuevo)** |
+>
+> [Más →](../CONCEPTS.es.md#plugin-y-callbacks)
+
 - **Reutiliza la plantilla prompt.** El resultado de una herramienta es una
   entrada no confiable, igual que el mensaje de un usuario, así que pasa por
   los mismos filtros: prompt injection/jailbreak, URLs maliciosas e IA

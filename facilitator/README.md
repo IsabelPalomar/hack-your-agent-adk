@@ -13,16 +13,19 @@ the lines to say to attendees are in Spanish (Mexico), ready to read aloud.
 
 | Part | 2 h | 1:30 | In the 1:30 version | Guide |
 |---|---|---|---|---|
-| Opening + credits + Step 01 | 35 min | 23 min | 🙋 everyone | [01-base-agent.md](01-base-agent.md) |
-| Step 02: attacks | 20 min | 12 min | 🙋 everyone (the loud note goes on a slide) | [02-attacks.md](02-attacks.md) |
-| Step 03: Model Armor plugin | 20 min | 12 min | 🙋 direct attack · 🎤 phishing note | [03-model-armor-plugin.md](03-model-armor-plugin.md) |
+| Opening + credits + Step 01 | 39 min | 26 min | 🙋 everyone | [01-base-agent.md](01-base-agent.md) |
+| Step 02: attacks | 21 min | 13 min | 🙋 everyone (the loud note goes on a slide) | [02-attacks.md](02-attacks.md) |
+| Step 03: Model Armor plugin | 21 min | 13 min | 🙋 direct attack · 🎤 phishing note | [03-model-armor-plugin.md](03-model-armor-plugin.md) |
 | Step 04: tool-output screening | 20 min | 10 min | 🎤 **all of it** | [04-tool-output-screening.md](04-tool-output-screening.md) |
 | Step 05: human approval | 15 min | 10 min | 🙋 everyone (the finale) | [05-human-approval.md](05-human-approval.md) |
 | Closing + questions | 10 min | 5 min | — | |
-| **Total** | **~2 h** | **~72 min** | **+ ~18 min of slack** | |
+| **Total** | **~2 h 05** | **~77 min** | **+ ~13 min of slack** | |
 
 Times for steps 02–05 are estimates from testing each step alone; do a
-dry run with a stopwatch to adjust them.
+dry run with a stopwatch to adjust them. They include the 🧠 concept
+explanations (about 7 min in total). In the 2 h version, if you're running
+late, shorten the 🧠 blocks to one sentence each: every concept also has a
+💡 box in the attendee README.
 
 ## 1:30 version: hands-on at the key moments
 

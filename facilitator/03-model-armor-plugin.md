@@ -6,12 +6,12 @@
 
 | Part | 2 h version | 1:30 version |
 |---|---|---|
-| Switch step + show the code | 4 min | 2 min |
+| Switch step + show the code (incl. 🧠 2 min) | 5 min | 3 min |
 | Attack 1: direct (🙋 everyone) | 3 min | 3 min |
 | Attack 2: poisoned note | 5 min | 3 min |
 | Attack 3: phishing (🎤 you demo it in 1:30) | 5 min | 3 min |
 | Wrap-up | 3 min | 1 min |
-| **Total** | **20 min** | **12 min** |
+| **Total** | **21 min** | **13 min** |
 
 ---
 
@@ -34,6 +34,26 @@ scroll to the end.
 
 > "Y fíjense: ya no exportamos solo `root_agent`, exportamos una `App`. Los
 > plugins van en la App, y aplican a todas las llamadas del agente."
+
+**🧠 Explain the concepts** (2 min):
+
+> "**Model Armor** es un detector: le mandas texto y te dice si algún filtro
+> encontró algo. No cambia el texto ni habla con Gemini. **Nuestro código**
+> decide qué hacer con la respuesta: aquí, bloquear."
+
+> "Una **plantilla** es la configuración guardada de Model Armor: qué
+> filtros usar y qué tan estricto es cada uno. `setup.sh` creó dos en su
+> proyecto en el paso 1."
+
+> "Y un **plugin** es código que ADK ejecuta **alrededor** del ciclo del
+> agente, en puntos fijos que se llaman **callbacks**: antes y después de
+> llamar al modelo, antes y después de una herramienta. Como es código,
+> corre siempre, decida lo que decida Gemini. Por eso ahí van las
+> defensas."
+
+> "A partir de ahora vamos a hacer **defensa en profundidad**: ninguna
+> defensa sola lo detiene todo, así que en cada paso agregamos una capa y
+> conservamos las anteriores."
 
 Draw (or show) the diagram from the README:
 

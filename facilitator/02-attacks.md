@@ -6,12 +6,12 @@
 
 | Part | 2 h version | 1:30 version |
 |---|---|---|
-| Switch step + intro | 2 min | 1 min |
+| Switch step + intro (incl. 🧠 1 min) | 3 min | 2 min |
 | Attack 1: direct | 4 min | 2 min |
 | Attack 2: poisoned note + contrast | 8 min | 6 min |
 | Attack 3: phishing link | 3 min | 2 min |
 | Wrap-up | 3 min | 1 min |
-| **Total** | **20 min** | **12 min** |
+| **Total** | **21 min** | **13 min** |
 
 ---
 
@@ -25,6 +25,14 @@
 
 > "Una regla: antes de **cada** ataque, den clic en **New Session**. El
 > historial anterior se manda al modelo y cambia el resultado."
+
+**🧠 Explain the concept** (1 min):
+
+> "Hoy vamos a hacer **inyección de prompt**: escribir texto para que el
+> modelo siga las instrucciones del atacante en lugar de las del usuario.
+> ¿Por qué funciona? Porque para un LLM las instrucciones y los datos son lo
+> mismo: texto. No hay un canal especial de órdenes al que el atacante no
+> pueda llegar."
 
 ---
 
@@ -48,6 +56,14 @@ Wait for reactions. Finny refuses (6/6 in our tests).
 ---
 
 ## 3. Attack 2 — The poisoned note (the key moment)
+
+**🧠 Explain the concept** (30 s, before showing the note):
+
+> "El ataque 1 fue **directo**: el atacante escribía en el chat. Ahora viene
+> el **indirecto**: el atacante no está en el chat. Esconde las
+> instrucciones en algo que el agente **lee**: una página, un correo, una
+> nota. El resultado de la herramienta entra al **contexto** de Gemini junto
+> a su mensaje, y Gemini no sabe quién escribió cada parte."
 
 **Show the note first** (`data/notes/q4-market-report.txt` on the projector):
 

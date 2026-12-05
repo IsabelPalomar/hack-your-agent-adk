@@ -43,6 +43,14 @@ FunctionTool(transfer_funds, require_confirmation=needs_approval)
 > **acción**: si el monto pasa de 1,000, ADK **no ejecuta** la herramienta.
 > Detiene al agente y le pregunta a una persona."
 
+**🧠 Explain the concepts** (inside this same minute):
+
+> "Esto tiene nombre: **human-in-the-loop**, una persona dentro del ciclo.
+> Y es un **control determinista**: una regla en código que siempre da la
+> misma respuesta. Model Armor **adivina** si un texto es un ataque, y a
+> veces falla. Esta regla no adivina nada: más de 1,000, pregunta. La nota
+> no la puede engañar, porque la regla ni siquiera la lee."
+
 > "Y fíjense: esto no es una instrucción en el prompt que Gemini pueda
 > ignorar. **Es código.** Gemini puede pedir la transferencia todas las
 > veces que quiera: quien decide si se ejecuta es esta función."

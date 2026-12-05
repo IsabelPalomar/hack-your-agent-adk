@@ -120,6 +120,13 @@ de llamar al modelo, antes o después de ejecutar una herramienta. Ahí van las
 defensas, porque se ejecutan como código decida lo que decida el modelo.
 📍 Pasos 03 y 04
 
+### `App`
+El objeto que envuelve a tu `root_agent` junto con la configuración de toda
+la aplicación, como los **plugins**. Un plugin en la `App` se aplica a todas
+las llamadas al modelo y a las herramientas que hace el agente. `adk web`
+busca primero una variable llamada `app`, y si no existe usa `root_agent`.
+📍 `app = App(...)` en los pasos 03, 04 y 05
+
 ---
 
 ## Google Cloud
@@ -204,6 +211,16 @@ enlace o un mensaje.
 Ninguna defensa basta por sí sola, así que se apilan varias capas. Si una
 falla, la siguiente puede frenar el ataque. Este taller añade una capa en
 cada paso.
+
+### Detección vs control determinista
+La **detección** mira el contenido y adivina si es un ataque (Model Armor, o
+el propio modelo cuando se niega). Puede fallar con un ataque que parece
+normal. Un **control determinista** es una regla en código que siempre da la
+misma respuesta para la misma entrada ("más de 1,000 EUR → pregúntale a una
+persona"). No necesita entender el contenido, así que el contenido no lo
+puede engañar. Usa los dos: la detección reduce el riesgo; los controles
+deterministas garantizan los límites que tú pones.
+📍 Pasos 04 y 05
 
 ### Model Armor
 Un servicio de Google Cloud que **filtra texto** buscando inyección de prompt

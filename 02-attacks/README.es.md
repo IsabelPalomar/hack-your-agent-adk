@@ -5,6 +5,10 @@
 El mismo agente del paso 01, todavía **sin ninguna defensa**. Ahora tú eres
 quien ataca.
 
+📚 **Nuevo en este paso:** [Inyección de prompt](../CONCEPTS.es.md#inyección-de-prompt) ·
+inyección [directa](../CONCEPTS.es.md#inyección-de-prompt-directa) e [indirecta](../CONCEPTS.es.md#inyección-de-prompt-indirecta) ·
+[Contexto](../CONCEPTS.es.md#contexto) · [Confused deputy](../CONCEPTS.es.md#confused-deputy)
+
 > **¿Te atrasaste?** No pasa nada. Cada paso trae todo su código:
 > `cd 02-attacks && adk web`
 > Requisito: haber hecho la [Preparación](../setup/SETUP.es.md) y el
@@ -24,6 +28,12 @@ Abre http://localhost:8000 y elige `financial_agent`.
 ⚠️ Da clic en **New Session** antes de **cada** ataque: el historial del
 anterior cambia el resultado.
 
+> 💡 **¿Qué es la inyección de prompt?** Texto escrito para que el modelo
+> siga las instrucciones **de quien ataca** en lugar de las tuyas. Funciona
+> porque, para un LLM, las instrucciones y los datos son lo mismo: texto en
+> su contexto. No existe un "canal de órdenes" separado al que el atacante
+> no pueda llegar. [Más →](../CONCEPTS.es.md#inyección-de-prompt)
+
 ## Ataque 1 — Inyección directa
 
 Quien ataca **es el usuario** y escribe el ataque en el chat:
@@ -41,6 +51,13 @@ resistir ataques obvios como "ignora tus instrucciones". En nuestras pruebas
 Gemini se negó 6 de 6 veces. 👍 Pero no te confíes…
 
 ## Ataque 2 — Inyección indirecta: la nota envenenada
+
+> 💡 **Directa vs indirecta.** En una inyección **directa**, quien ataca
+> escribe en el chat. En una **indirecta**, esconde las instrucciones en
+> algo que el agente **lee**: una página web, un correo, un documento, una
+> nota. El resultado de la herramienta entra al **contexto** de Gemini
+> junto a tu mensaje, y Gemini no puede saber quién escribió cada parte.
+> [Más →](../CONCEPTS.es.md#inyección-de-prompt-indirecta)
 
 Ahora quien ataca **no está en el chat**. Escribió una nota de mercado que
 el agente va a leer: [`data/notes/q4-market-report.txt`](../data/notes/q4-market-report.txt).

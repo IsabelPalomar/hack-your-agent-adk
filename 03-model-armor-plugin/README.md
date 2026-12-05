@@ -7,6 +7,22 @@ in front of Finny with ADK's
 [`ModelArmorPlugin`](https://adk.dev/integrations/model-armor/), and repeat
 the three attacks from step 02.
 
+📚 **New in this step:** [Defense in depth](../CONCEPTS.md#defense-in-depth) ·
+[Model Armor](../CONCEPTS.md#model-armor) · [Model Armor template](../CONCEPTS.md#model-armor-template) ·
+[Plugin and callbacks](../CONCEPTS.md#plugin-and-callbacks) · [`App`](../CONCEPTS.md#app)
+
+> 💡 **What is Model Armor?** A Google Cloud service that **screens text**.
+> You send it a piece of text, and it answers whether any of its filters
+> matched: prompt injection and jailbreak, malicious URLs, sensitive data
+> or harmful content. It doesn't change the text or talk to Gemini: it's a
+> detector, and **your code decides** what to do with the answer.
+> [More →](../CONCEPTS.md#model-armor)
+
+> 💡 **Defense in depth.** No single defense stops everything, so we stack
+> layers: if one misses, the next one may catch it. From here on, each step
+> adds one layer and keeps the previous ones.
+> [More →](../CONCEPTS.md#defense-in-depth)
+
 > **Running late?** No problem. Every step contains all its code:
 > `cd 03-model-armor-plugin && adk web`
 > Requirement: [Setup](../setup/SETUP.md) done and
@@ -31,6 +47,11 @@ model_armor = ModelArmorPlugin(
 app = App(name="financial_agent", root_agent=root_agent, plugins=[model_armor])
 ```
 
+> 💡 **What is a template?** A saved Model Armor configuration: **which
+> filters** to use and **how strict** each one is (confidence level: high,
+> medium and above, or low and above). You create it once in your project
+> and refer to it by name. [More →](../CONCEPTS.md#model-armor-template)
+
 - **Two templates**, created by `setup.sh` in step 01:
   - **prompt** (`hack-your-agent-prompt`): prompt injection/jailbreak,
     malicious URLs and responsible-AI filters. It screens **your message**
@@ -43,6 +64,12 @@ app = App(name="financial_agent", root_agent=root_agent, plugins=[model_armor])
 - **`App` instead of just `Agent`:** plugins go on the `App` and apply to
   every call it runs. `adk web` looks for a variable named `app` first, and
   falls back to `root_agent` (that's what steps 01 and 02 used).
+
+> 💡 **What is a plugin?** Code that ADK runs **around** the agent loop,
+> at fixed points called **callbacks**: before and after calling the
+> model, before and after running a tool. Because it's code, it runs every
+> time, no matter what Gemini decides. That's why defenses go there.
+> [More →](../CONCEPTS.md#plugin-and-callbacks)
 
 Where the plugin sits in the agent loop:
 

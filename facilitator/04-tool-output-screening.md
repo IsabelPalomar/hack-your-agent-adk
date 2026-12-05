@@ -53,6 +53,14 @@ tú ──► [🛡️ prompt] ──► Gemini ──► herramienta ──► 
 
 > "Ahora hay un guardia **en medio**, justo donde entra la nota."
 
+**🧠 Explain the concept** (1 min, show the callbacks table from the README):
+
+> "¿Se acuerdan de los **callbacks**? Un plugin se puede enganchar en cuatro
+> puntos: antes y después del modelo, antes y después de una herramienta.
+> En el paso 3 usamos los dos del modelo: revisar su mensaje y la respuesta
+> de Finny. Ahora encendimos `after_tool_callback`: justo después de que
+> corre la herramienta y antes de que Gemini lea el resultado."
+
 Optional (2 h): mention that this option is in the ADK code but not yet on
 the docs page. Good moment to say *"lean el código de las librerías que
 usan"*.

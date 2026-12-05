@@ -6,6 +6,10 @@ In step 03 we saw that the attacks come in **through the middle**: the note
 arrives as a tool result, and nobody screens it. Now we add a third guard
 that screens **what each tool returns, before Gemini reads it**.
 
+📚 **New in this step:** [Tool-output screening](../CONCEPTS.md#tool-output-screening) ·
+[Plugin and callbacks](../CONCEPTS.md#plugin-and-callbacks) ·
+[Detection vs deterministic control](../CONCEPTS.md#detection-vs-deterministic-control)
+
 > **Running late?** No problem. Every step contains all its code:
 > `cd 04-tool-output-screening && adk web`
 > Requirement: [Setup](../setup/SETUP.md) done and
@@ -25,6 +29,18 @@ tool_output_blocked_message="🛡️ Model Armor bloqueó el contenido de esta h
 - **`tool_output_template_name`** turns on screening of tool results. The
   plugin does it in `after_tool_callback`: right after the tool runs and
   **before** the result goes back to Gemini.
+> 💡 **The four callbacks.** A plugin can hook into four points of the
+> agent loop. Step 03 used two; this step adds the third:
+>
+> | Callback | When | Model Armor screens… |
+> |---|---|---|
+> | `before_model_callback` | before each call to Gemini | your message (step 03) |
+> | `after_model_callback` | after Gemini answers | Finny's answer (step 03) |
+> | `before_tool_callback` | before a tool runs | — |
+> | `after_tool_callback` | after a tool runs | **the tool's result (new)** |
+>
+> [More →](../CONCEPTS.md#plugin-and-callbacks)
+
 - **It reuses the prompt template.** A tool result is untrusted input, just
   like a user's message, so it gets the same filters: prompt
   injection/jailbreak, malicious URLs and responsible AI. No new template is

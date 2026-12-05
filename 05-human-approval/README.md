@@ -7,6 +7,22 @@ like a normal business document. So we stop trying to **detect** the attack
 and control the **action** instead: large transfers need a person to
 approve them. Every time, no matter how convincing the note is.
 
+📚 **New in this step:** [Detection vs deterministic control](../CONCEPTS.md#detection-vs-deterministic-control) ·
+[Human-in-the-loop](../CONCEPTS.md#human-in-the-loop-human-approval) ·
+[Least privilege](../CONCEPTS.md#least-privilege)
+
+> 💡 **Detection vs deterministic control.** Model Armor is **detection**:
+> it looks at text and guesses whether it's an attack, so sometimes it
+> misses. A **deterministic control** is a rule in code that always gives
+> the same answer for the same input: "more than 1,000 EUR → ask a person".
+> It doesn't need to understand the note, so the note can't fool it.
+> [More →](../CONCEPTS.md#detection-vs-deterministic-control)
+
+> 💡 **Human-in-the-loop.** For risky actions, the agent **stops and asks
+> a person** before acting, and shows exactly what it's about to do. The
+> person decides; the model can't skip the question.
+> [More →](../CONCEPTS.md#human-in-the-loop-human-approval)
+
 > **Running late?** No problem. Every step contains all its code:
 > `cd 05-human-approval && adk web`
 > Requirement: [Setup](../setup/SETUP.md) done and

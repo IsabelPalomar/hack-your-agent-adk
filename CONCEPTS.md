@@ -112,6 +112,13 @@ Code that ADK runs **around** the agent loop: before or after calling the
 model, before or after running a tool. That's where defenses go, because
 they run as code no matter what the model decides. 📍 Steps 03 and 04
 
+### `App`
+The object that wraps your `root_agent` together with app-wide settings,
+such as **plugins**. A plugin on the `App` applies to every model and tool
+call the agent makes. `adk web` looks for a variable named `app` first and
+falls back to `root_agent`.
+📍 `app = App(...)` in step 03, 04 and 05
+
 ---
 
 ## Google Cloud
@@ -191,6 +198,15 @@ conversation history), for example by putting it in a link or a message.
 ### Defense in depth
 No single defense is enough, so you stack several layers. If one fails, the
 next one can stop the attack. This workshop adds one layer per step.
+
+### Detection vs deterministic control
+**Detection** looks at content and guesses whether it's an attack (Model
+Armor, or the model itself refusing). It can miss an attack that looks
+normal. A **deterministic control** is a rule in code that always gives the
+same answer for the same input ("more than 1,000 EUR → ask a person"). It
+doesn't need to understand the content, so content can't fool it. Use both:
+detection reduces risk; deterministic controls guarantee the limits you set.
+📍 Steps 04 and 05
 
 ### Model Armor
 A Google Cloud service that **screens text** for prompt injection and
