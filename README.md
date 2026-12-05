@@ -35,7 +35,7 @@ Each step is a self-contained folder: if you fall behind, just `cd` into the nex
 |---|---|---|
 | [01-base-agent](01-base-agent/README.md) | The agent works, with no defenses at all | ✅ Ready |
 | [02-attacks](02-attacks/README.md) | Direct attacks, the poisoned note that orders a transfer, and a phishing link | ✅ Ready |
-| 03-model-armor-plugin | `ModelArmorPlugin` blocks the direct attack… but not the indirect one | 🚧 Coming soon |
+| [03-model-armor-plugin](03-model-armor-plugin/README.md) | `ModelArmorPlugin` blocks the direct attack… but not the poisoned note, and the phishing link depends on the format | ✅ Ready |
 | 04-tool-output-screening | Screening tool results blocks the phishing note… but not the quiet one | 🚧 Coming soon |
 | 05-human-approval | Least privilege + human approval: the control that always works | 🚧 Coming soon |
 
