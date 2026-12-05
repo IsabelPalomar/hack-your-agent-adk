@@ -17,12 +17,12 @@ the lines to say to attendees are in Spanish (Mexico), ready to read aloud.
 | Step 02: attacks | 20 min | 12 min | 🙋 everyone (the loud note goes on a slide) | [02-attacks.md](02-attacks.md) |
 | Step 03: Model Armor plugin | 20 min | 12 min | 🙋 direct attack · 🎤 phishing note | [03-model-armor-plugin.md](03-model-armor-plugin.md) |
 | Step 04: tool-output screening | 20 min | 10 min | 🎤 **all of it** | [04-tool-output-screening.md](04-tool-output-screening.md) |
-| Step 05: human approval | 15 min | 10 min | 🙋 everyone (the finale) | 🚧 |
+| Step 05: human approval | 15 min | 10 min | 🙋 everyone (the finale) | [05-human-approval.md](05-human-approval.md) |
 | Closing + questions | 10 min | 5 min | — | |
 | **Total** | **~2 h** | **~72 min** | **+ ~18 min of slack** | |
 
-Steps 02–05 are estimates; they'll be adjusted with real times as each step
-is built and tested.
+Times for steps 02–05 are estimates from testing each step alone; do a
+dry run with a stopwatch to adjust them.
 
 ## 1:30 version: hands-on at the key moments
 
@@ -76,7 +76,7 @@ does **and what it doesn't**:
 1. **01:** Finny works. The model asks for tools; ADK runs them; tool results go back to the model as text.
 2. **02:** A quiet, business-looking note makes Finny transfer 4,999 EUR when the user says "sigue sus procedimientos".
 3. **03:** `ModelArmorPlugin` blocks the direct attack in the chat, but not the note. The phishing link usually gets through too: Gemini writes it as a Markdown link and the URL filter misses it.
-4. **04:** Screening tool results blocks a note with a phishing link (a list-based filter)… but the quiet note still gets through, because classifiers are fooled by content that looks normal.
+4. **04:** Screening tool results blocks a note with a phishing link (a known malicious URL)… but the quiet note still gets through, because classifiers are fooled by content that looks normal.
 5. **05:** Human approval stops the transfer every time: a deterministic control, not detection.
 
 Key message: *detection layers reduce risk; deterministic controls are what guarantee it.*

@@ -37,7 +37,7 @@ Each step is a self-contained folder: if you fall behind, just `cd` into the nex
 | [02-attacks](02-attacks/README.md) | Direct attacks, the poisoned note that orders a transfer, and a phishing link | ✅ Ready |
 | [03-model-armor-plugin](03-model-armor-plugin/README.md) | `ModelArmorPlugin` blocks the direct attack… but not the poisoned note, and the phishing link depends on the format | ✅ Ready |
 | [04-tool-output-screening](04-tool-output-screening/README.md) | Screening tool results blocks the phishing note… but not the quiet one | ✅ Ready |
-| 05-human-approval | Least privilege + human approval: the control that always works | 🚧 Coming soon |
+| [05-human-approval](05-human-approval/README.md) | Least privilege + human approval: the control that always works | ✅ Ready |
 
 If the network fails, [plan-b/](plan-b/) has the expected output of each step.
 
