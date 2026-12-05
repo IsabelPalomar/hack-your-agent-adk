@@ -66,7 +66,7 @@ cd 01-base-agent
 adk web
 ```
 
-> ¿Usas Cloud Shell? Inícialo con `adk web --host 0.0.0.0 --port 8080` y
+> ¿Usas Cloud Shell? Inícialo con `adk web --host 0.0.0.0 --port 8080 --allow_origins "https://8080-$WEB_HOST"` y
 > ábrelo con **Web Preview** ([detalles](../setup/CLOUD_SHELL.es.md#3-abre-adk-web)).
 
 Abre http://localhost:8000, elige `financial_agent` y prueba:

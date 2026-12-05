@@ -2,7 +2,8 @@
 
 # Preparación con Cloud Shell (sin instalar nada)
 
-> 🚧 En pruebas. Estas instrucciones se confirmarán antes del taller.
+> ✅ Probado en Cloud Shell el 4 dic 2026 (Python 3.12, ADK 2.15.1): clonar,
+> instalar, `check.py --before` y una conversación con Finny desde Web Preview.
 
 Usa esta guía **solo si no puedes instalar las herramientas en tu
 computadora**: Windows, una laptop del trabajo sin permisos de administrador
@@ -88,15 +89,26 @@ igual que el resto: canjea los créditos, crea el proyecto, ejecuta
 ### 3. Abre `adk web`
 
 En Cloud Shell no hay `localhost` en tu navegador, así que `adk web`
-necesita dos opciones extra:
+necesita tres opciones extra:
 
 ```bash
-cd 01-base-agent && adk web --host 0.0.0.0 --port 8080
+cd 01-base-agent && adk web --host 0.0.0.0 --port 8080 --allow_origins "https://8080-$WEB_HOST"
 ```
+
+- `--host 0.0.0.0 --port 8080`: escucha donde **Web Preview** lo puede ver.
+- `--allow_origins "https://8080-$WEB_HOST"`: por seguridad, `adk web` solo
+  acepta el navegador desde `localhost`. Web Preview lo abre desde una
+  dirección `https://8080-cs-….cloudshell.dev`, así que le decimos a ADK que
+  confíe en ella. Cloud Shell guarda tu dirección en la variable `$WEB_HOST`.
 
 Después da clic en **Web Preview** (el icono arriba a la derecha de Cloud Shell)
 → **Preview on port 8080**. La interfaz del agente se abre en una pestaña
 nueva.
+
+| Qué ves | Qué hacer |
+|---|---|
+| Una **página negra**, y líneas `403 Forbidden` en la terminal | Te faltó `--allow_origins`. `Ctrl+C` y vuelve a iniciarlo con el comando completo |
+| `No API key was provided` en el chat | Falta `.env` o todavía dice `your-project-id`: repite [Activa tus créditos](#2-activa-tus-créditos) y reinicia `adk web` |
 
 ## Ten en cuenta
 

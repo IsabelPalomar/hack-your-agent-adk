@@ -54,7 +54,7 @@ cd 04-tool-output-screening
 adk web
 ```
 
-> Using Cloud Shell? Start it with `adk web --host 0.0.0.0 --port 8080` and
+> Using Cloud Shell? Start it with `adk web --host 0.0.0.0 --port 8080 --allow_origins "https://8080-$WEB_HOST"` and
 > open it with **Web Preview** ([details](../setup/CLOUD_SHELL.md#3-open-adk-web)).
 
 Open http://localhost:8000 and pick `financial_agent`.
