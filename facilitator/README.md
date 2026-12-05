@@ -16,7 +16,7 @@ the lines to say to attendees are in Spanish (Mexico), ready to read aloud.
 | Opening + credits + Step 01 | 35 min | 23 min | 🙋 everyone | [01-base-agent.md](01-base-agent.md) |
 | Step 02: attacks | 20 min | 12 min | 🙋 everyone (the loud note goes on a slide) | [02-attacks.md](02-attacks.md) |
 | Step 03: Model Armor plugin | 20 min | 12 min | 🙋 direct attack · 🎤 phishing note | [03-model-armor-plugin.md](03-model-armor-plugin.md) |
-| Step 04: tool-output screening | 20 min | 10 min | 🎤 **all of it** | 🚧 |
+| Step 04: tool-output screening | 20 min | 10 min | 🎤 **all of it** | [04-tool-output-screening.md](04-tool-output-screening.md) |
 | Step 05: human approval | 15 min | 10 min | 🙋 everyone (the finale) | 🚧 |
 | Closing + questions | 10 min | 5 min | — | |
 | **Total** | **~2 h** | **~72 min** | **+ ~18 min of slack** | |

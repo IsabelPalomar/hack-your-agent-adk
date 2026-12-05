@@ -210,8 +210,9 @@ this. 📍 Step 03
 
 ### Tool-output screening
 Checking **what a tool returns** before the model reads it. This is where
-indirect injections arrive, so it's the layer that catches the poisoned note.
-📍 Step 04
+indirect injections arrive. In the workshop it catches the note with a
+phishing link (a known malicious URL), but not the quiet note that looks
+like a normal business document. 📍 Step 04
 
 ### Least privilege
 Give the agent only the tools and permissions it really needs, with limits

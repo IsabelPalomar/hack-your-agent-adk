@@ -37,7 +37,7 @@ Cada paso es una carpeta independiente: si te quedas atrás, haz `cd` a la sigui
 | [01-base-agent](01-base-agent/README.es.md) | El agente funciona, sin ninguna defensa | ✅ Listo |
 | [02-attacks](02-attacks/README.es.md) | Ataques directos, la nota envenenada que ordena una transferencia y un enlace de phishing | ✅ Listo |
 | [03-model-armor-plugin](03-model-armor-plugin/README.es.md) | `ModelArmorPlugin` bloquea el ataque directo… pero no la nota envenenada, y el enlace de phishing depende del formato | ✅ Listo |
-| 04-tool-output-screening | Filtrar los resultados de las herramientas bloquea la nota de phishing… pero no la silenciosa | 🚧 Próximamente |
+| [04-tool-output-screening](04-tool-output-screening/README.es.md) | Filtrar los resultados de las herramientas bloquea la nota de phishing… pero no la silenciosa | ✅ Listo |
 | 05-human-approval | Mínimo privilegio + aprobación humana: el control que siempre funciona | 🚧 Próximamente |
 
 Si falla la red, en [plan-b/](plan-b/) está la salida esperada de cada paso.

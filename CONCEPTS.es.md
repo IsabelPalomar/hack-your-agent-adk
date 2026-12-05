@@ -223,8 +223,9 @@ Revisar el **mensaje del usuario** antes de que llegue al modelo y la
 
 ### Filtrado de resultados de herramientas
 Revisar **lo que devuelve una herramienta** antes de que el modelo lo lea.
-Por ahí llegan las inyecciones indirectas, así que es la capa que detecta la
-nota envenenada. 📍 Paso 04
+Por ahí llegan las inyecciones indirectas. En el taller detecta la nota con
+el enlace de phishing (una URL maliciosa conocida), pero no la nota
+silenciosa que parece un documento de negocio normal. 📍 Paso 04
 
 ### Mínimo privilegio
 Darle al agente solo las herramientas y permisos que de verdad necesita, con
